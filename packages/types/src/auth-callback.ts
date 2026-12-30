@@ -31,10 +31,13 @@ export const callbackPath = (redirectTo: string | undefined) =>
  * The auth app path that a sign-in opens when it completes: a path of the
  * auth app as it is; any other destination through
  * `callbackPath`, which checks it, and without one the callback page alone.
- * A protocol-relative URL is not a path.
+ * A protocol-relative URL is not a path. A value with a control character
+ * (tab or line break, which URL parsers remove) is not a path either.
  */
 export const authAppReturnPath = (redirectTo: string | undefined) =>
-  redirectTo !== undefined && /^\/(?![/\\])/.test(redirectTo)
+  redirectTo !== undefined &&
+  !/\p{Cc}/u.test(redirectTo) &&
+  /^\/(?![/\\])/.test(redirectTo)
     ? redirectTo
     : callbackPath(redirectTo);
 
