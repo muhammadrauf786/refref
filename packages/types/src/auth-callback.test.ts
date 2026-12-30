@@ -12,6 +12,9 @@ describe("authAppReturnPath", () => {
       "https://app.example.test/acme",
       "//evil.example.test/x",
       "/\\evil.example.test",
+      "/\t/evil.example.test/x",
+      "/\n/evil.example.test/x",
+      "/\r/evil.example.test/x",
       "javascript:alert(1)",
       "",
     ])
